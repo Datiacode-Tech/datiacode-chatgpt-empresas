@@ -1,0 +1,20 @@
+flowchart TD
+    A["Mensaje de usuario"] --> B{"¿Fraude, pérdida, robo u operación sensible?"}
+    B -->|Sí| S["CANAL_SEGURO"]
+    B -->|No| C{"¿Pide atención humana?"}
+    C -->|Sí| H["HUMANO"]
+    C -->|No| D{"¿Varias intenciones o intención desconocida?"}
+    D -->|Sí| E{"¿Aclaraciones realizadas < 2?"}
+    E -->|Sí| F["ACLARAR una sola intención"]
+    F --> A
+    E -->|No| H
+    D -->|No| G{"Clasificar tema principal"}
+    G -->|Cuentas| CU["CUENTAS"]
+    G -->|Préstamos| PR["PRESTAMOS"]
+    G -->|Tarjetas| TA["TARJETAS"]
+    G -->|Sin clasificación clara| E
+    S --> Z["Fin de la decisión"]
+    H --> Z
+    CU --> Z
+    PR --> Z
+    TA --> Z
